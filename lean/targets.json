@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042318-F517-IncreasingFunctionEndpointJets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, let $W_n\\subseteq\\mathbb{R}^{n+1}$ be the set of vectors $b=(b_0,\\ldots,b_n)$ for which there exists $f:[0,1]\\to\\mathbb{R}$ such that $f\\in C^n[0,1]$, $D^n f$ is nondecreasing and nonconstant on $[0,1]$, and $D^j f(0)=0$ and $D^j f(1)=b_j$ for every $0\\le j\\le n$.\n\nDoes the following hold for every $n\\ge 0$? The set $W_n$ is open in $\\mathbb{R}^{n+1}$, and for every $b\\in W_n$ there exists a single $F\\in C^\\infty[0,1]$ such that\n\n- $D^jF(0)=0$ and $D^jF(1)=b_j$ for every $0\\le j\\le n$.\n- $D^{n+1}F(x)>0$ for every $x\\in(0,1)$.\n- $D^{n+1}F(0)=D^{n+1}F(1)=1$.\n- $D^jF(0)=D^jF(1)=0$ for every integer $j>n+1$.",
+          "title": "Burke–Haris–Madhavendra Conjecture 1.2 on increasing-function endpoint jets",
+          "value": "The conjecture asks whether the attainable endpoint data form an open set and whether each such datum has a smooth realization with a strictly positive next derivative in the interior and prescribed derivatives of every order at the endpoints. The property supplies the assumption in the paper’s Theorem 1.1 on comonotone approximation and interpolation by entire functions."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，令 $W_n\\subseteq\\mathbb{R}^{n+1}$ 由下列向量 $b=(b_0,\\ldots,b_n)$ 组成。存在 $f:[0,1]\\to\\mathbb{R}$，满足 $f\\in C^n[0,1]$，$D^n f$ 在 $[0,1]$ 上单调不减且不恒定，并且对每个 $0\\le j\\le n$ 都有 $D^j f(0)=0$ 和 $D^j f(1)=b_j$。\n\n对每个 $n\\ge 0$，下述命题是否成立？$W_n$ 在 $\\mathbb{R}^{n+1}$ 中是开集，并且对每个 $b\\in W_n$，存在同一个 $F\\in C^\\infty[0,1]$ 同时满足以下条件。\n\n- 对每个 $0\\le j\\le n$，有 $D^jF(0)=0$ 和 $D^jF(1)=b_j$。\n- 对每个 $x\\in(0,1)$，有 $D^{n+1}F(x)>0$。\n- $D^{n+1}F(0)=D^{n+1}F(1)=1$。\n- 对每个整数 $j>n+1$，有 $D^jF(0)=D^jF(1)=0$。",
+          "title": "Burke–Haris–Madhavendra 猜想 1.2（递增函数的端点射流）",
+          "value": "猜想同时要求可实现的端点数据构成开集，并要求每组数据都有一个光滑实现，其下一阶导数在区间内部严格为正，且两端各阶导数均取指定值。这是原文关于整函数同单调逼近与插值的定理 1.1 所用的假设。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maxim R. Burke",
+          "Maleeha Haris",
+          "Madhavendra"
+        ],
+        "locator": "§1, Conjecture 1.2 and the preceding definitions of W_n and (P_n), p. 2, including footnote 1. The endpoint derivative convention is in §2, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Burke, Haris, and Madhavendra establish orders 0 through 3 in Theorem 8.2 of the source paper. TrureTuring’s formal proof PnOriginal.result establishes both conclusions at every nonnegative order.",
+        "revision": "5b58eb5718fdc19d798f6fa0481b1a646de6207f",
+        "sha256": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09"
+      },
+      "state": "preparing",
+      "target_digest": "1569f12dc851fa5373833d838525fd004b9f8cd4382ab08b6994a05c35623d72"
+    }
+  }
 }
