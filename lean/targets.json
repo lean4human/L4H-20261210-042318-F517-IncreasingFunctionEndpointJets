@@ -24,6 +24,30 @@
           "value": "猜想同时要求可实现的端点数据构成开集，并要求每组数据都有一个光滑实现，其下一阶导数在区间内部严格为正，且两端各阶导数均取指定值。这是原文关于整函数同单调逼近与插值的定理 1.1 所用的假设。"
         }
       },
+      "review": {
+        "boundary_cases": "Both zero and one are in Icc, while Ioo excludes both. Fin includes zero and n. The next derivative is order n+1 and higher endpoint vanishing begins at n+2. Within derivatives reproduce the one-sided source convention.",
+        "correspondence": {
+          "conclusion": "For each natural n, W is open and each b in W has one C-infinity witness satisfying the original finite endpoint data, strict positivity of the next derivative at every interior point, next derivative one at both endpoints and all higher endpoint derivatives zero.",
+          "correspondence": "The clauses cover the full W membership definition, the all-order quantifier, openness and every condition on the single smooth witness. The fixed Target.lean and both decoded language statements express these identical requirements.",
+          "definitions": "Finite products of the reals use Fin (n + 1) → ℝ. Icc 0 1 and iteratedDerivWithin model the function domain and endpoint convention. W uses one C^n witness with nondecreasing nonconstant highest derivative and the prescribed finite jets.",
+          "hypotheses": "There is no additional input regularity beyond C^n, weak monotonicity and nonconstancy of the highest derivative, with left zero jet and the given right jet up to order n. The smooth realization is required for each b in that exact W.",
+          "reviewer": "site-review-PsUxqKK0OXefEO0zK3TiKOmMTI1zcSxQAVN6s8axuyY",
+          "scope": "The target is the original normalized unit-interval conjecture. Proposition 4.6 on pages 14–17 supplies equivalent written formulations with compatible infinite jets on general intervals. Theorem 1.1 concerns a related conditional entire-function result. The paper proves P_n for orders zero through three in Theorem 8.2.",
+          "source_statement": "Conjecture 1.2 on printed page 2 quantifies P_n over all nonnegative integers. Its defining sentence and the preceding definition of W_n specify the two conclusions and all conditions on the witness. Footnote 1 and section 2 fix the monotonicity and endpoint derivative conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib and declares the interval, derivative, attainable set and proposition directly. The mathematical source is arXiv:2512.02151v1. The separately registered upstream theorem has definitionally matching inputs and conclusions at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "domains": "Lean natural numbers include zero and Fin (n + 1) has exactly the required indices. Real-valued functions on the real line are used through their restriction to the closed interval and derivatives within it. The finite product carries the ordinary real topology.",
+        "evidence": {
+          "audit_sha256": "d7bccf1212102ce8ce9f1818726b44256c34a292a3fcbfe90126e80325eb6a65",
+          "owner_pull_request": 1,
+          "proposal_sha256": "712b7e40a69eb602622df682145c4f37894704af3a9ee1b167e2a3f60c151293"
+        },
+        "nonvacuity": "For every n the polynomial x^(n+1)/(n+1)! supplies a concrete member of W through its right endpoint data and has nth derivative x. The highest input derivative is nonconstant, and the interval and each natural index range have the required points.",
+        "preparer": "site-publication-5b58eb5718fdc19d798f6fa0481b1a646de6207f",
+        "reviewer": "site-review-PsUxqKK0OXefEO0zK3TiKOmMTI1zcSxQAVN6s8axuyY",
+        "source_sha256": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09",
+        "target_digest": "1569f12dc851fa5373833d838525fd004b9f8cd4382ab08b6994a05c35623d72"
+      },
       "source": {
         "authors": [
           "Maxim R. Burke",
@@ -36,7 +60,7 @@
         "revision": "5b58eb5718fdc19d798f6fa0481b1a646de6207f",
         "sha256": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1569f12dc851fa5373833d838525fd004b9f8cd4382ab08b6994a05c35623d72"
     }
   }

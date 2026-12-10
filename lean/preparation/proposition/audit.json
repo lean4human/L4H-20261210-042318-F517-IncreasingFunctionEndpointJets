@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order zero the equality is an evaluation of the original function. At either endpoint positive-order derivatives are one-sided.",
+      "clause": "derivative-convention",
+      "conclusion": "The right derivative at zero and the left derivative at one are represented by within-interval derivative values.",
+      "definitions": "The closed real interval Icc 0 1 has unique within derivatives when the required smoothness holds. The zeroth iterated derivative is the function itself.",
+      "dependencies": "Mathlib iteratedDerivWithin and ContDiffOn on Icc 0 1 supply the corresponding real calculus definitions.",
+      "hypotheses": "All witnesses are real-valued, and differentiability is required only on the closed interval at the appropriate order.",
+      "nonvacuity": "The interval contains distinct points zero and one, so the derivative domain and one-sided convention are meaningful.",
+      "quantifiers": "The convention applies to every derivative order used in either witness and to both endpoint evaluations.",
+      "scope_and_credit": "This is the authors’ convention in section 2, printed page 3, and the indexing of the W_n definition on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order n=0 is included. Flat subintervals of the highest input derivative are permitted, while constant highest derivatives are excluded by the unequal-value witness.",
+      "clause": "attainable-vectors",
+      "conclusion": "Membership represents exactly the attainable endpoint vector. Fin (n + 1) contains each coordinate from zero through n with the paper’s order.",
+      "definitions": "W is the set of real vectors admitting a real function restricted to Icc 0 1 with the specified n-order differentiability, monotonicity and boundary data.",
+      "dependencies": "Mathlib ContDiffOn, MonotoneOn, Fin and within derivatives express the input class with its ordinary real finite coordinates.",
+      "hypotheses": "ContDiffOn ℝ n, MonotoneOn of jet n and two points with unequal values exactly impose C^n, nondecreasing and nonconstant. The finite left and right endpoint data are paired for each index.",
+      "nonvacuity": "For any n the polynomial x^(n+1)/(n+1)! has nth derivative x on the interval, zero finite jets at the left, and a corresponding attainable vector.",
+      "quantifiers": "For every natural n, membership of a vector indexed by Fin (n + 1) is existential in a single f and universal in its finite jet index.",
+      "scope_and_credit": "The input assumptions are precisely the definition preceding Conjecture 1.2 and footnote 1 on printed page 2, including the weak meaning of increasing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the space has one coordinate. The assertion includes all larger n with no upper index restriction.",
+      "clause": "all-orders-openness",
+      "conclusion": "IsOpen (W n) asserts openness in the ambient finite-dimensional real space as the first conjunct of P_n.",
+      "definitions": "The type Fin (n + 1) → ℝ carries the finite product topology of the Euclidean real vector space in the source.",
+      "dependencies": "Mathlib’s topology on real-valued functions indexed by a finite type supplies the ambient notion of open set.",
+      "hypotheses": "W retains the original existence, weak monotonicity, nonconstancy and finite endpoint constraints at every n.",
+      "nonvacuity": "The input class is nonempty for every n by the polynomial with nth derivative x and all lower left jets zero.",
+      "quantifiers": "Every n in the natural numbers occurs outside the conjunction, so openness and realization are both required at each order.",
+      "scope_and_credit": "Conjecture 1.2 requires this at every nonnegative order. Theorem A and Theorem 8.2 establish the four orders 0 through 3 in this paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal finite index includes the value of the function itself and the highest originally prescribed derivative, at both endpoints.",
+      "clause": "common-smooth-witness",
+      "conclusion": "The witness is smooth and simultaneously attains left zeros and exact right coordinate values through order n. The following conjuncts refer to this same witness.",
+      "definitions": "ContDiffOn ℝ ∞ expresses all-order continuous differentiability on the closed unit interval. Fin (n + 1) indexes the finite endpoint jets.",
+      "dependencies": "The same W and jet definitions are used for original membership and the new witness. Mathlib ContDiffOn at infinity supplies every finite order.",
+      "hypotheses": "The only vector membership hypothesis here is b ∈ W n, using the full original input class.",
+      "nonvacuity": "The polynomial x^(n+1)/(n+1)! already gives a concrete attainable vector and a smooth function with the stated finite endpoint data.",
+      "quantifiers": "For every attainable b there is one f within the current order n, followed by all finite and subsequent derivative conditions on that same f.",
+      "scope_and_credit": "The witnessing-function phrase in the definition of P_n, page 2, requires retaining membership’s finite endpoints while upgrading to smoothness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity quantifier ranges over 0<x<1. The endpoints are handled by the explicit next-order equalities.",
+      "clause": "interior-positivity",
+      "conclusion": "The strict comparison 0 < jet (n + 1) f x at each interior point gives the required positive next derivative.",
+      "definitions": "Ioo zero one is the open unit interval and jet (n + 1) is the next within-interval derivative.",
+      "dependencies": "Mathlib Ioo, real order and iteratedDerivWithin provide the same domain and strict inequality as the source.",
+      "hypotheses": "The smooth witness is chosen after b ∈ W n, with the original finite endpoint data included in earlier conjuncts.",
+      "nonvacuity": "The interior is nonempty, and the polynomial with nth derivative x has next derivative one throughout it.",
+      "quantifiers": "For each n and b in W n, strict positivity is universally quantified over every interior real point of the same smooth witness.",
+      "scope_and_credit": "The strict interior sign comes from the defining sentence for P_n on page 2 and applies at every order in Conjecture 1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints of the closed interval are covered. When n=0 these are first derivatives at the two endpoints.",
+      "clause": "next-order-endpoints",
+      "conclusion": "The two equality conjuncts assign the numerical value one separately to the next derivative at zero and at one.",
+      "definitions": "The derivative at each endpoint is the iterated derivative within Icc 0 1, at order exactly n+1.",
+      "dependencies": "Mathlib within derivatives on the interval represent exactly the source’s one-sided endpoint evaluations.",
+      "hypotheses": "The witness satisfies smoothness and the original finite endpoint data in the preceding conjuncts.",
+      "nonvacuity": "The polynomial x^(n+1)/(n+1)! has next derivative one at both endpoints for its own attainable vector.",
+      "quantifiers": "Each n and attainable b has the same existential smooth witness whose two next-order derivative values are fixed by a conjunction.",
+      "scope_and_credit": "Both equalities are explicitly prescribed in the definition of P_n on printed page 2. The numerical normalization is due to the source authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first order in this condition is n+2. The order n+1 is governed by the preceding separate value-one conditions.",
+      "clause": "all-higher-endpoints",
+      "conclusion": "All derivative orders above n+1 vanish at both endpoints, with no finite truncation or separate witnesses for different orders.",
+      "definitions": "The two values use the same within-interval derivative at order j and the same real zero constant.",
+      "dependencies": "Mathlib’s natural order and iteratedDerivWithin express the unbounded range of finite derivatives on the smooth witness.",
+      "hypotheses": "The smoothness requirement makes each finite derivative order available, and the inequality restricts these vanishing conditions to higher orders.",
+      "nonvacuity": "The polynomial of degree n+1 has zero derivatives at all strictly higher orders, so the endpoint pattern is compatible for attainable examples.",
+      "quantifiers": "After choosing the common witness for each n and b, the target quantifies universally over natural derivative orders j strictly larger than n+1.",
+      "scope_and_credit": "The last clause of P_n on printed page 2 prescribes all higher endpoint derivatives. This completes the normalized interval conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "712b7e40a69eb602622df682145c4f37894704af3a9ee1b167e2a3f60c151293",
+  "repository": "lean4human/L4H-20261210-042318-F517-IncreasingFunctionEndpointJets",
+  "reviewer_operation": "site-review-PsUxqKK0OXefEO0zK3TiKOmMTI1zcSxQAVN6s8axuyY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full source statement on printed page 2, its definition of W_n, footnote 1 and section 2 on page 3 have been compared to the frozen README and Target.lean. Every natural order is present, each input hypothesis is retained and both openness and the full conjunction for one smooth realization are represented. Finite and infinite endpoint indices, the interior strict inequality, and each endpoint equality have independent anchored clauses. Proposition 4.6 gives equivalent written formulations and Theorem 8.2 proves orders zero through three. The conditional entire-function question of Theorem 1.1 has its own scope. Both decoded translations agree with the frozen English manuscript and the same target.",
+  "source_digest": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09",
+  "target_id": "proposition"
+}

@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All functions are real-valued. Write $D^0f=f$, and take derivatives at $0$ from the right and at $1$ from the left.",
+      "id": "derivative-convention",
+      "lean_fragment": "iteratedDerivWithin j f IncreasingFunctionJets.unitInterval",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $n$, let $W_n\\subseteq\\mathbb{R}^{n+1}$ be the set of vectors $b=(b_0,\\ldots,b_n)$ for which there exists $f:[0,1]\\to\\mathbb{R}$ such that $f\\in C^n[0,1]$, $D^n f$ is nondecreasing and nonconstant on $[0,1]$, and $D^j f(0)=0$ and $D^j f(1)=b_j$ for every $0\\le j\\le n$.",
+      "id": "attainable-vectors",
+      "lean_fragment": "def IncreasingFunctionJets.W (n : ℕ) : Set (Fin (n + 1) → ℝ) :=\n  {b | ∃ f : ℝ → ℝ, ContDiffOn ℝ n f IncreasingFunctionJets.unitInterval ∧\n    MonotoneOn (IncreasingFunctionJets.jet n f) IncreasingFunctionJets.unitInterval ∧\n    (∃ x ∈ IncreasingFunctionJets.unitInterval, ∃ y ∈ IncreasingFunctionJets.unitInterval,\n      IncreasingFunctionJets.jet n f x ≠ IncreasingFunctionJets.jet n f y) ∧\n    ∀ j : Fin (n + 1),\n      IncreasingFunctionJets.jet j.val f 0 = 0 ∧ IncreasingFunctionJets.jet j.val f 1 = b j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following hold for every $n\\ge 0$? The set $W_n$ is open in $\\mathbb{R}^{n+1}$",
+      "id": "all-orders-openness",
+      "lean_fragment": "∀ n : ℕ, IsOpen (W n) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $b\\in W_n$ there exists a single $F\\in C^\\infty[0,1]$ such that\n\n- $D^jF(0)=0$ and $D^jF(1)=b_j$ for every $0\\le j\\le n$.",
+      "id": "common-smooth-witness",
+      "lean_fragment": "∀ b ∈ W n, ∃ f : ℝ → ℝ, ContDiffOn ℝ ∞ f IncreasingFunctionJets.unitInterval ∧\n      (∀ j : Fin (n + 1), jet j.val f 0 = 0 ∧ jet j.val f 1 = b j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D^{n+1}F(x)>0$ for every $x\\in(0,1)$.",
+      "id": "interior-positivity",
+      "lean_fragment": "(∀ x ∈ Ioo (0 : ℝ) 1, 0 < jet (n + 1) f x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D^{n+1}F(0)=D^{n+1}F(1)=1$.",
+      "id": "next-order-endpoints",
+      "lean_fragment": "jet (n + 1) f 0 = 1 ∧ jet (n + 1) f 1 = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D^jF(0)=D^jF(1)=0$ for every integer $j>n+1$.",
+      "id": "all-higher-endpoints",
+      "lean_fragment": "(∀ j : ℕ, n + 1 < j → jet j f 0 = 0 ∧ jet j f 1 = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b58eb5718fdc19d798f6fa0481b1a646de6207f",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the original all-order interval conjecture, covering openness of the attainable jet set and exact smooth realization by one function with strictly positive next derivative in the interior, normalized next derivative at both endpoints and vanishing higher endpoint derivatives.",
+      "credit": "Maxim R. Burke, Maleeha Haris and Madhavendra propose Conjecture 1.2 in Repeated integrals of increasing functions, arXiv:2512.02151v1 (2025). Their Theorem A, restated as Theorem 8.2, proves orders zero through three. The registered TrureTuring theorem PnOriginal.result supplies the full formal assertion at its fixed revision.",
+      "motivation": "The authors seek to extend comonotone approximation and interpolation by entire functions to inputs with only n continuous derivatives. The normalized endpoint-jet property is the assumption in their Theorem 1.1.",
+      "statement": "For each nonnegative integer $n$, let $W_n\\subseteq\\mathbb{R}^{n+1}$ be the set of vectors $b=(b_0,\\ldots,b_n)$ for which there exists $f:[0,1]\\to\\mathbb{R}$ such that $f\\in C^n[0,1]$, $D^n f$ is nondecreasing and nonconstant on $[0,1]$, and $D^j f(0)=0$ and $D^j f(1)=b_j$ for every $0\\le j\\le n$.\n\nDoes the following hold for every $n\\ge 0$? The set $W_n$ is open in $\\mathbb{R}^{n+1}$, and for every $b\\in W_n$ there exists a single $F\\in C^\\infty[0,1]$ such that\n\n- $D^jF(0)=0$ and $D^jF(1)=b_j$ for every $0\\le j\\le n$.\n- $D^{n+1}F(x)>0$ for every $x\\in(0,1)$.\n- $D^{n+1}F(0)=D^{n+1}F(1)=1$.\n- $D^jF(0)=D^jF(1)=0$ for every integer $j>n+1$.",
+      "title": "Burke–Haris–Madhavendra Conjecture 1.2 on increasing-function endpoint jets"
+    },
+    "zh": {
+      "contribution": "目标完整形式化原文的全阶区间猜想，同时要求可实现的端点射流集合为开集，并要求对每组数据以同一个光滑函数精确实现有限阶端点值、严格正的内部下一阶导数、两端下一阶导数为一以及所有更高阶端点导数为零。",
+      "credit": "Maxim R. Burke、Maleeha Haris 与 Madhavendra 在 2025 年的 Repeated integrals of increasing functions（arXiv:2512.02151v1）中提出猜想 1.2。该文定理 A（定理 8.2）证明第 0 至 3 阶。TrureTuring 固定版本的 PnOriginal.result 给出完整形式化断言。",
+      "motivation": "作者希望将整函数的同单调逼近与插值推广至仅有 n 阶连续导数的输入函数。单位区间上的归一化端点射流性质是原文定理 1.1 的假设。",
+      "statement": "对每个非负整数 $n$，令 $W_n\\subseteq\\mathbb{R}^{n+1}$ 由下列向量 $b=(b_0,\\ldots,b_n)$ 组成。存在 $f:[0,1]\\to\\mathbb{R}$，满足 $f\\in C^n[0,1]$，$D^n f$ 在 $[0,1]$ 上单调不减且不恒定，并且对每个 $0\\le j\\le n$ 都有 $D^j f(0)=0$ 和 $D^j f(1)=b_j$。\n\n对每个 $n\\ge 0$，下述命题是否成立？$W_n$ 在 $\\mathbb{R}^{n+1}$ 中是开集，并且对每个 $b\\in W_n$，存在同一个 $F\\in C^\\infty[0,1]$ 同时满足以下条件。\n\n- 对每个 $0\\le j\\le n$，有 $D^jF(0)=0$ 和 $D^jF(1)=b_j$。\n- 对每个 $x\\in(0,1)$，有 $D^{n+1}F(x)>0$。\n- $D^{n+1}F(0)=D^{n+1}F(1)=1$。\n- 对每个整数 $j>n+1$，有 $D^jF(0)=D^jF(1)=0$。",
+      "title": "Burke–Haris–Madhavendra 猜想 1.2（递增函数的端点射流）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042318-F517-IncreasingFunctionEndpointJets",
+  "review_scope": {
+    "boundary_cases": "Both zero and one are in Icc, while Ioo excludes both. Fin includes zero and n. The next derivative is order n+1 and higher endpoint vanishing begins at n+2. Within derivatives reproduce the one-sided source convention.",
+    "correspondence": {
+      "conclusion": "For each natural n, W is open and each b in W has one C-infinity witness satisfying the original finite endpoint data, strict positivity of the next derivative at every interior point, next derivative one at both endpoints and all higher endpoint derivatives zero.",
+      "correspondence": "The clauses cover the full W membership definition, the all-order quantifier, openness and every condition on the single smooth witness. The fixed Target.lean and both decoded language statements express these identical requirements.",
+      "definitions": "Finite products of the reals use Fin (n + 1) → ℝ. Icc 0 1 and iteratedDerivWithin model the function domain and endpoint convention. W uses one C^n witness with nondecreasing nonconstant highest derivative and the prescribed finite jets.",
+      "hypotheses": "There is no additional input regularity beyond C^n, weak monotonicity and nonconstancy of the highest derivative, with left zero jet and the given right jet up to order n. The smooth realization is required for each b in that exact W.",
+      "reviewer": "site-review-PsUxqKK0OXefEO0zK3TiKOmMTI1zcSxQAVN6s8axuyY",
+      "scope": "The target is the original normalized unit-interval conjecture. Proposition 4.6 on pages 14–17 supplies equivalent written formulations with compatible infinite jets on general intervals. Theorem 1.1 concerns a related conditional entire-function result. The paper proves P_n for orders zero through three in Theorem 8.2.",
+      "source_statement": "Conjecture 1.2 on printed page 2 quantifies P_n over all nonnegative integers. Its defining sentence and the preceding definition of W_n specify the two conclusions and all conditions on the witness. Footnote 1 and section 2 fix the monotonicity and endpoint derivative conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib and declares the interval, derivative, attainable set and proposition directly. The mathematical source is arXiv:2512.02151v1. The separately registered upstream theorem has definitionally matching inputs and conclusions at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "domains": "Lean natural numbers include zero and Fin (n + 1) has exactly the required indices. Real-valued functions on the real line are used through their restriction to the closed interval and derivatives within it. The finite product carries the ordinary real topology.",
+    "nonvacuity": "For every n the polynomial x^(n+1)/(n+1)! supplies a concrete member of W through its right endpoint data and has nth derivative x. The highest input derivative is nonconstant, and the interval and each natural index range have the required points.",
+    "preparer": "site-publication-5b58eb5718fdc19d798f6fa0481b1a646de6207f",
+    "reviewer": "site-review-PsUxqKK0OXefEO0zK3TiKOmMTI1zcSxQAVN6s8axuyY",
+    "source_sha256": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09",
+    "target_digest": "1569f12dc851fa5373833d838525fd004b9f8cd4382ab08b6994a05c35623d72"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maxim R. Burke",
+      "Maleeha Haris",
+      "Madhavendra"
+    ],
+    "locator": "§1, Conjecture 1.2 and the preceding definitions of W_n and (P_n), p. 2, including footnote 1. The endpoint derivative convention is in §2, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Burke, Haris, and Madhavendra establish orders 0 through 3 in Theorem 8.2 of the source paper. TrureTuring’s formal proof PnOriginal.result establishes both conclusions at every nonnegative order.",
+    "revision": "5b58eb5718fdc19d798f6fa0481b1a646de6207f",
+    "sha256": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09"
+  },
+  "source_digest": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09",
+  "sources": {
+    "README.md": {
+      "sha256": "591126a3b3d52f22afb9e9d6b26c44ad6e24b458ea6f74f0feb4d375d0397b09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set\nopen scoped ContDiff\n\ndef IncreasingFunctionJets.unitInterval : Set ℝ := Icc 0 1\n\nnoncomputable def IncreasingFunctionJets.jet (j : ℕ) (f : ℝ → ℝ) : ℝ → ℝ :=\n  iteratedDerivWithin j f IncreasingFunctionJets.unitInterval\n\ndef IncreasingFunctionJets.W (n : ℕ) : Set (Fin (n + 1) → ℝ) :=\n  {b | ∃ f : ℝ → ℝ, ContDiffOn ℝ n f IncreasingFunctionJets.unitInterval ∧\n    MonotoneOn (IncreasingFunctionJets.jet n f) IncreasingFunctionJets.unitInterval ∧\n    (∃ x ∈ IncreasingFunctionJets.unitInterval, ∃ y ∈ IncreasingFunctionJets.unitInterval,\n      IncreasingFunctionJets.jet n f x ≠ IncreasingFunctionJets.jet n f y) ∧\n    ∀ j : Fin (n + 1),\n      IncreasingFunctionJets.jet j.val f 0 = 0 ∧ IncreasingFunctionJets.jet j.val f 1 = b j}\n\nopen IncreasingFunctionJets (jet W)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, IsOpen (W n) ∧\n    ∀ b ∈ W n, ∃ f : ℝ → ℝ, ContDiffOn ℝ ∞ f IncreasingFunctionJets.unitInterval ∧\n      (∀ j : Fin (n + 1), jet j.val f 0 = 0 ∧ jet j.val f 1 = b j) ∧\n      (∀ x ∈ Ioo (0 : ℝ) 1, 0 < jet (n + 1) f x) ∧\n      jet (n + 1) f 0 = 1 ∧ jet (n + 1) f 1 = 1 ∧\n      (∀ j : ℕ, n + 1 < j → jet j f 0 = 0 ∧ jet j f 1 = 0)\n",
+    "state": "preparing",
+    "target_digest": "1569f12dc851fa5373833d838525fd004b9f8cd4382ab08b6994a05c35623d72"
+  },
+  "target_id": "proposition"
+}
